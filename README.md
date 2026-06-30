@@ -1,8 +1,6 @@
 # C++ Trading Platform
 
-[![CI](https://github.com/ABurfoot/cpp-trading-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/ABurfoot/cpp-trading-platform/actions/workflows/ci.yml)
-
-A header-only C++20 library for building and backtesting trading systems — order book, order manager with pre-trade risk, pricing & Greeks, hedging, smart order routing, and a backtest engine. A sandbox/learning project, not production software.
+A C++20 library for building and backtesting trading systems — order book, order manager with pre-trade risk, pricing & Greeks, hedging, smart order routing, and a backtest engine. A sandbox/learning project, not production software.
 
 ## Features
 
