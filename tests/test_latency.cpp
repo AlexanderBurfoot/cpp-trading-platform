@@ -248,26 +248,24 @@ void test_profiler_hotspots() {
     auto& profiler = Profiler::instance();
     profiler.reset();
 
-    // Create functions with different timings
-    for (int i = 0; i < 100; i++) {
-        {
-            ProfileScope scope("fast_function");
-            std::this_thread::sleep_for(std::chrono::microseconds(1));
-        }
-        {
-            ProfileScope scope("slow_function");
-            std::this_thread::sleep_for(std::chrono::microseconds(10));
-        }
-        {
-            ProfileScope scope("medium_function");
-            std::this_thread::sleep_for(std::chrono::microseconds(5));
-        }
+    // Record explicit per-call durations so the hotspot ordering is
+    // deterministic. Driving this with sleep_for() is unreliable: at the
+    // microsecond scale the OS scheduler's jitter dwarfs the intended
+    // differences and can reorder the hotspots on a loaded CI runner.
+    constexpr int kCalls = 100;
+    constexpr int64_t kFastNs = 1000;    // 1us per call
+    constexpr int64_t kMediumNs = 5000;  // 5us per call
+    constexpr int64_t kSlowNs = 10000;   // 10us per call
+    for (int i = 0; i < kCalls; i++) {
+        profiler.record("fast_function", kFastNs);
+        profiler.record("slow_function", kSlowNs);
+        profiler.record("medium_function", kMediumNs);
     }
 
     auto hotspots = profiler.get_hotspots(3);
     assert(hotspots.size() == 3);
 
-    // slow_function should be first (most time)
+    // slow_function accumulates the most total time, so it ranks first.
     assert(hotspots[0].name == "slow_function");
 
     std::cout << "  Profiler hotspots passed!" << std::endl;
