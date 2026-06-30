@@ -1,0 +1,65 @@
+# Build output
+build/
+out/
+cmake-build-*/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+Makefile
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+Testing/
+
+# Compiled object / binary files
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.exp
+
+# Debug / profiling
+*.dSYM/
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+perf.data*
+vgcore.*
+core
+core.*
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.ccls-cache/
+.clangd/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Local config with credentials
+config/alpaca.json
+config/*.local.json
+*.env
+.env
+
+# Ad-hoc logs / scratch
+*.log
+scratch/
+tmp/

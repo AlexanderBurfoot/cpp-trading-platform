@@ -1,0 +1,8 @@
+# Normalize line endings on commit; auto-detect text vs binary.
+* text=auto eol=lf
+
+# Sample data — treat as text but don't munge.
+*.csv text eol=lf
+
+# Let GitHub's language stats reflect the library, not data/build noise.
+data/** linguist-generated=true

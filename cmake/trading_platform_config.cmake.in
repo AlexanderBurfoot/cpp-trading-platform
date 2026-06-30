@@ -1,0 +1,4 @@
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/trading_platform_targets.cmake")
+check_required_components(trading_platform)

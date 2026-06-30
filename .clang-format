@@ -1,0 +1,20 @@
+# Approximates the existing style: 4-space indent, attach braces, left-aligned
+# pointers/references, flush namespaces and access labels, ~100-column lines.
+---
+Language: Cpp
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+AccessModifierOffset: -4
+NamespaceIndentation: None
+PointerAlignment: Left
+ReferenceAlignment: Left
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+SpaceAfterTemplateKeyword: false
+SortIncludes: false
+ReflowComments: false
+...
